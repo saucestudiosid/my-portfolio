@@ -1,23 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-
-function Icon({ children }: { children: React.ReactNode }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="h-6 w-6"
-    >
-      {children}
-    </svg>
-  );
-}
+import Reveal from "@/components/Skills/Reveal";
+import Icon from "@/components/Skills/Icon";
 
 const BrandingIcon = (
   <Icon>
@@ -74,29 +58,6 @@ const CONTENT = {
     },
   ],
 };
-
-function Reveal({
-  children,
-  className,
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const reduceMotion = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 export default function About() {
   return (
